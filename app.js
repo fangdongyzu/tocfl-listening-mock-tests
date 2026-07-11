@@ -862,11 +862,36 @@ function seekFromPointer(event) {
   seekToTime(ratio * duration);
 }
 
+function shouldPreserveDictationFocus() {
+  return state.mode === "dictation" && document.activeElement === answerInput;
+}
+
+function preserveDictationFocus(event) {
+  if (!shouldPreserveDictationFocus() || !event.cancelable) return;
+  event.preventDefault();
+}
+
+function refocusDictationInput() {
+  if (state.mode !== "dictation" || document.activeElement === answerInput) return;
+  requestAnimationFrame(() => {
+    answerInput.focus({ preventScroll: true });
+  });
+}
+
+[backButton, playButton, forwardButton, restartButton, progressTrack].forEach((control) => {
+  control.addEventListener("pointerdown", preserveDictationFocus);
+  control.addEventListener("mousedown", preserveDictationFocus);
+});
+
 playButton.addEventListener("click", async () => {
-  if (player.paused) {
-    await player.play();
-  } else {
-    player.pause();
+  try {
+    if (player.paused) {
+      await player.play();
+    } else {
+      player.pause();
+    }
+  } finally {
+    refocusDictationInput();
   }
 });
 
@@ -900,14 +925,17 @@ player.addEventListener("error", () => {
 
 backButton.addEventListener("click", () => {
   seekBy(-5);
+  refocusDictationInput();
 });
 
 forwardButton.addEventListener("click", () => {
   seekBy(5);
+  refocusDictationInput();
 });
 
 restartButton.addEventListener("click", () => {
   seekToTime(0);
+  refocusDictationInput();
 });
 
 speedSelect.addEventListener("change", () => {
@@ -917,11 +945,13 @@ speedSelect.addEventListener("change", () => {
 progressTrack.addEventListener("pointerdown", (event) => {
   progressTrack.setPointerCapture(event.pointerId);
   seekFromPointer(event);
+  refocusDictationInput();
 });
 
 progressTrack.addEventListener("pointermove", (event) => {
   if (event.buttons !== 1) return;
   seekFromPointer(event);
+  refocusDictationInput();
 });
 
 progressTrack.addEventListener("keydown", (event) => {

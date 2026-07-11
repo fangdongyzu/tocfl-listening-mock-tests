@@ -438,6 +438,7 @@ h3 {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
+  scroll-margin-top: calc(24px + env(safe-area-inset-top));
 }
 
 .audio-progress {
@@ -635,6 +636,7 @@ textarea {
   color: var(--ink);
   font-size: clamp(1rem, 1.2vw, 1.18rem);
   line-height: 1.8;
+  scroll-margin-top: calc(96px + env(safe-area-inset-top));
 }
 
 @media (pointer: coarse) {
@@ -871,11 +873,27 @@ textarea {
   }
 
   .topbar {
-    padding: 16px;
+    gap: 14px;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 16px;
+  }
+
+  .topbar > div:first-child {
+    flex: none;
+    min-width: 0;
+    padding-left: 64px;
+  }
+
+  .topbar h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .top-actions {
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: end;
+    gap: 10px;
+    justify-content: stretch;
   }
 
   .search-wrap,
@@ -883,6 +901,23 @@ textarea {
   .search-wrap input,
   .top-actions > .ghost-button {
     width: 100%;
+  }
+
+  .top-actions > .search-wrap:nth-of-type(1),
+  .top-actions > .search-wrap:nth-of-type(2),
+  .language-wrap,
+  .top-actions > .ghost-button {
+    flex: initial;
+    max-width: none;
+  }
+
+  .top-actions > .ghost-button {
+    grid-column: 1 / -1;
+  }
+
+  .language-wrap {
+    justify-self: end;
+    width: min(100%, 190px);
   }
 
   .drawer-toggle {
@@ -918,6 +953,7 @@ textarea {
 
   .mode-switch {
     align-self: stretch;
+    width: 100%;
   }
 
   .mode-button {
@@ -989,6 +1025,10 @@ textarea {
     overflow: visible;
   }
 
+  .audio-zone {
+    scroll-margin-top: calc(84px + env(safe-area-inset-top));
+  }
+
   .booklet-frame {
     max-height: 46dvh;
   }
@@ -1043,7 +1083,17 @@ textarea {
   }
 
   .top-actions {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .top-actions > .search-wrap:nth-of-type(2),
+  .top-actions > .ghost-button {
+    grid-column: 1 / -1;
+  }
+
+  .language-wrap {
+    grid-column: 2;
+    width: 100%;
   }
 
   .audio-zone {
