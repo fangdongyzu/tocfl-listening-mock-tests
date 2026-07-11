@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TOCFL Listening Practice</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <button id="openQuestionDrawer" class="drawer-toggle ghost-button" type="button" aria-controls="questionSidebar" aria-expanded="false" data-i18n-aria="questions">☰ Questions</button>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p id="appEyebrow" class="eyebrow">TOCFL Band A</p>
+          <h1 data-i18n="appTitle">Listening Test and Dictation</h1>
+        </div>
+        <div class="top-actions">
+          <label class="search-wrap">
+            <span data-i18n="mock">Mock</span>
+            <select id="mockSelect" aria-label="Mock test"></select>
+          </label>
+          <div class="mode-switch" role="tablist" aria-label="Practice mode">
+            <button id="testModeButton" class="mode-button active" type="button" role="tab" aria-selected="true" data-i18n="test">Test</button>
+            <button id="dictationModeButton" class="mode-button" type="button" role="tab" aria-selected="false" data-i18n="dictation">Dictation</button>
+          </div>
+          <label class="search-wrap">
+            <span data-i18n="search">Search</span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Question or text" data-i18n-placeholder="searchPlaceholder">
+          </label>
+          <button id="resetProgress" class="ghost-button" type="button" data-i18n="reset">Reset</button>
+          <label class="search-wrap language-wrap">
+            <span data-i18n="language">Language</span>
+            <select id="languageSelect" aria-label="Interface language">
+              <option value="en">English</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="th">ไทย</option>
+              <option value="my">မြန်မာ</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div id="drawerScrim" class="drawer-scrim" hidden></div>
+        <aside id="questionSidebar" class="sidebar" aria-label="Question list">
+          <div class="drawer-head">
+            <strong data-i18n="questions">Questions</strong>
+            <button id="closeQuestionDrawer" class="ghost-button" type="button" data-i18n="close">Close</button>
+          </div>
+          <nav id="sectionTabs" class="section-tabs" aria-label="Parts"></nav>
+          <div id="questionList" class="question-list"></div>
+        </aside>
+
+        <section class="practice" aria-live="polite">
+          <div class="practice-head">
+            <div>
+              <p id="sectionLabel" class="eyebrow"></p>
+              <h2 id="itemTitle"></h2>
+            </div>
+            <div class="progress-summary">
+              <strong id="completedCount">0</strong>
+              <span data-i18n="done">Done</span>
+            </div>
+          </div>
+
+          <div class="question-visual">
+            <div class="booklet-head">
+              <div>
+                <h3 data-i18n="questionImage">Question Image</h3>
+                <p id="bookletHint"></p>
+              </div>
+            </div>
+            <figure id="bookletFrame" class="booklet-frame">
+              <img id="questionPageImage" alt="Question image">
+            </figure>
+          </div>
+
+          <div class="audio-zone">
+            <audio id="player" preload="metadata"></audio>
+            <div class="audio-progress">
+              <span id="currentTimeText">0:00</span>
+              <div id="progressTrack" class="progress-track" role="slider" tabindex="0" aria-label="Audio position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progressFill"></span>
+              </div>
+              <span id="durationText">0:00</span>
+            </div>
+            <div class="transport">
+              <button id="backButton" class="skip-button" type="button" title="Back 5 seconds" aria-label="Back 5 seconds">-5s</button>
+              <button id="playButton" class="play-button" type="button" title="Play" aria-label="Play">▶</button>
+              <button id="forwardButton" class="skip-button" type="button" title="Forward 5 seconds" aria-label="Forward 5 seconds">+5s</button>
+              <button id="restartButton" class="icon-button" type="button" title="Restart" aria-label="Restart">↺</button>
+              <select id="speedSelect" aria-label="Playback speed">
+                <option value="1">1.0x</option>
+                <option value="0.85">0.85x</option>
+                <option value="0.7">0.7x</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="testPanel" class="test-panel">
+            <div class="choice-panel" aria-label="Answer choices">
+              <h3 data-i18n="answer">Answer</h3>
+              <div id="choiceButtons" class="choice-buttons"></div>
+            </div>
+          </div>
+
+          <div id="dictationPanel" class="dictation-panel" hidden>
+            <label class="answer-box">
+              <span data-i18n="dictation">Dictation</span>
+              <textarea id="answerInput" spellcheck="false" autocomplete="off"></textarea>
+            </label>
+
+            <div id="resultPanel" class="result-panel" hidden>
+              <div class="score-line">
+                <strong id="scoreText"></strong>
+                <span id="detailText"></span>
+              </div>
+              <div class="diff-grid">
+                <div>
+                  <h3 data-i18n="transcript">Transcript</h3>
+                  <p id="expectedDiff" class="diff-text"></p>
+                </div>
+                <div>
+                  <h3 data-i18n="yourInput">Your Input</h3>
+                  <p id="answerDiff" class="diff-text"></p>
+                </div>
+              </div>
+            </div>
+
+            <div id="scriptPanel" class="script-panel" hidden>
+              <h3 data-i18n="listeningScript">Listening Script</h3>
+              <pre id="scriptText"></pre>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="prevButton" class="ghost-button" type="button" aria-label="Previous question" data-i18n="previous" data-i18n-aria="previousQuestion">Previous</button>
+            <div>
+              <button id="gradeTestButton" class="primary-button" type="button" aria-label="Check answer" data-i18n="checkAnswer" data-i18n-aria="checkAnswer">Check Answer</button>
+              <button id="batchGradeButton" class="batch-grade-button" type="button" aria-label="Check all answers" hidden>Check All Answers</button>
+              <button id="checkButton" class="primary-button" type="button" aria-label="Check dictation" data-i18n="check" data-i18n-aria="checkDictation">Check</button>
+              <button id="revealButton" class="ghost-button" type="button" aria-label="Show script" data-i18n="showScript" data-i18n-aria="showScript">Show Script</button>
+              <button id="nextButton" class="ghost-button" type="button" aria-label="Next question" data-i18n="next" data-i18n-aria="nextQuestion">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="gradeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gradeModalTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p id="gradeModalScope" class="eyebrow"></p>
+            <h2 id="gradeModalTitle" data-i18n="results">Results</h2>
+          </div>
+          <button id="closeGradeModal" class="ghost-button" type="button" data-i18n="close">Close</button>
+        </div>
+        <div id="gradeModalScore" class="modal-score"></div>
+        <p id="gradeModalHint" class="modal-hint"></p>
+        <div id="gradeModalWrongList" class="modal-wrong-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
